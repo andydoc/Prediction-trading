@@ -1,0 +1,9 @@
+# Exceptions for `cargo audit` (.github/workflows/deps-audit.yml).
+[advisories]
+ignore = [
+    # crypto-bigint 0.5.5: timing side channel in the arithmetic under wallet signing.
+    # Real, but not fixable here yet: alloy-signer needs k256 0.13, and no alloy release
+    # up to 2.8.0 (2026-12-08) uses a k256 with the fix. Accepted 2026-12-12 while nothing
+    # is deployed. Before going live again, check for a fixed alloy and remove this line.
+    "RUSTSEC-2026-0387",
+]
